@@ -9,6 +9,58 @@ typedef struct {
     char situacao[20];
 } Aluno;
 
+void cadastrarAluno(Aluno alunos[], int *qtd);
+void listarAlunos(Aluno alunos[],int qtd);
+void registrarNotas(float notas[][3], int qtd);
+void calcularMedias(Aluno alunos[], float notas[][3], int qtd);
+void exibirRelatorio(Aluno alunos[], int qtd);
+void salvarRelatorio(Aluno alunos[], int qtd);
+
+int main(void) {
+
+    Aluno listaAlunos[10];
+    float matrizNotas[10][3];
+    int qtd = 0;
+
+    while (1) {
+        char escolhaMenu;
+        printf("1. Cadastrar alunos\n2. Listar alunos cadastrados\n3. Registrar notas dos alunos\n4. Calcular medias e situacoes\n5. Exibir relatorio da turma\n6. Salvar relatorio em arquivo texto\n7. Sair\nO que deseja fazer? ");
+        fflush(stdin);
+        scanf(" %c", &escolhaMenu);
+        if (escolhaMenu == '1') {
+            if (qtd < 10) {
+                cadastrarAluno(listaAlunos,&qtd);
+            } else {
+                printf("Numero maximo de alunos cadastrados atingido.\n");
+            }
+        } else if (escolhaMenu == '2') {
+            listarAlunos(listaAlunos,qtd);
+        } else if (escolhaMenu == '3') {
+            registrarNotas(matrizNotas, qtd);
+
+            // COPIA AS NOTAS DA MATRIZ PARA O VETOR DE STRUCTS
+            for (int i = 0; i < qtd; i++) {
+                for (int j = 0; j < 3; j++) {
+                    listaAlunos[i].notas[j] = matrizNotas[i][j];
+                }
+            }
+        } else if (escolhaMenu == '4') {
+            calcularMedias(listaAlunos,matrizNotas,qtd);
+        } else if (escolhaMenu == '5') {
+            exibirRelatorio(listaAlunos,qtd);
+        } else if (escolhaMenu == '6') {
+            salvarRelatorio(listaAlunos,qtd);
+        } else if (escolhaMenu == '7') {
+            printf("Saindo do programa...");
+            break;
+        } else {
+            printf("Opcao invalida.\n");
+        }
+    }
+
+    return 0;
+}
+
 void cadastrarAluno(Aluno alunos[], int *qtd) {
     while (*qtd < 10) {
         Aluno aluno = {0};
@@ -117,9 +169,9 @@ void exibirRelatorio(Aluno alunos[], int qtd) {
     for (int i = 0; i <qtd; i++) {
         printf(" %s\n",alunos[i].nome);
         for (int j = 0; j < 3; j++) {
-            printf("   Nota %d: %f\n",j+1,alunos[i].notas[j]);
+            printf("   Nota %d: %.2f\n",j+1,alunos[i].notas[j]);
         }
-        printf("Media: %f\n",alunos[i].media);
+        printf("Media: %.2f\n",alunos[i].media);
         printf("Situacao final: %s\n\n",alunos[i].situacao);
     }
 }
@@ -161,49 +213,4 @@ void salvarRelatorio(Aluno alunos[], int qtd) {
     fclose(arquivo);
 
     printf("Relatorio salvo com sucesso no arquivo 'relatorio_turma.txt'!\n");
-}
-
-int main(void) {
-
-    Aluno listaAlunos[10];
-    float matrizNotas[10][3];
-    int qtd = 0;
-
-    while (1) {
-        char escolhaMenu;
-        printf("1. Cadastrar alunos\n2. Listar alunos cadastrados\n3. Registrar notas dos alunos\n4. Calcular medias e situacoes\n5. Exibir relatorio da turma\n6. Salvar relatorio em arquivo texto\n7. Sair\nO que deseja fazer? ");
-        fflush(stdin);
-        scanf(" %c", &escolhaMenu);
-        if (escolhaMenu == '1') {
-            if (qtd < 10) {
-                cadastrarAluno(listaAlunos,&qtd);
-            } else {
-                printf("Numero maximo de alunos cadastrados atingido.\n");
-            }
-        } else if (escolhaMenu == '2') {
-            listarAlunos(listaAlunos,qtd);
-        } else if (escolhaMenu == '3') {
-            registrarNotas(matrizNotas, qtd);
-
-            // COPIA AS NOTAS DA MATRIZ PARA O VETOR DE STRUCTS
-            for (int i = 0; i < qtd; i++) {
-                for (int j = 0; j < 3; j++) {
-                    listaAlunos[i].notas[j] = matrizNotas[i][j];
-                }
-            }
-        } else if (escolhaMenu == '4') {
-            calcularMedias(listaAlunos,matrizNotas,qtd);
-        } else if (escolhaMenu == '5') {
-            exibirRelatorio(listaAlunos,qtd);
-        } else if (escolhaMenu == '6') {
-            salvarRelatorio(listaAlunos,qtd);
-        } else if (escolhaMenu == '7') {
-            printf("Saindo do programa...");
-            break;
-        } else {
-            printf("Opcao invalida.\n");
-        }
-    }
-
-    return 0;
 }
